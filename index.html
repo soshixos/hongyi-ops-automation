@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>AI Ops Automation — Prototipe Universal</title>
-<meta name="description" content="Prototipe universal otomasi AI oleh Agung: dokumen, tiket, dan SOP otomatis dengan gerbang manusia — untuk tim operasi sektor apa pun.">
+<title>Hongyi Ops Automation — Prototipe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -458,14 +457,7 @@ box-shadow:var(--shadow-lg);animation:bubbleIn .4s cubic-bezier(.2,1.4,.4,1)}
 .help-box kbd{font-family:"JetBrains Mono",monospace;background:var(--panel2);border:1.5px solid var(--line);
 border-bottom-width:3px;border-radius:7px;padding:2px 9px;font-size:.85rem}
 @media(max-width:560px){#tourBar{flex-wrap:wrap}#tourBar .t-txt{flex:1 1 100%}}
-.sector-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;font-weight:800;color:#9fc3d6}
-.sector-chip{background:rgba(7,28,44,.55);color:#dcebf4;border:1px solid rgba(255,255,255,.28);border-radius:999px;
-padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;min-height:36px;transition:.2s}
-.sector-chip:hover{background:rgba(45,212,191,.25);transform:translateY(-2px)}
-.sector-chip.sel{background:#14b8a6;border-color:#14b8a6;color:#04241e;transform:scale(1.05)}
-.swap-pop{animation:swapPop .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes swapPop{40%{transform:translateY(-6px) scale(1.025) rotate(-.6deg)}}
-@media print{#tourBar,#helpModal,.accent-row,.sector-row{display:none!important}}
+@media print{#tourBar,#helpModal,.accent-row{display:none!important}}
 
 @media print{.topnav,.marquee,#toTop,.focus-btns,.hint,#progress{display:none}}
 @media(prefers-reduced-motion:reduce){
@@ -479,7 +471,7 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <nav class="topnav" aria-label="Bagian halaman"><div class="inner">
-  <span class="brand">AI <em>Ops</em> Automation</span>
+  <span class="brand">Hongyi <em>Ops</em></span>
   <a href="#demo">Demo</a><a href="#dokumen">01</a><a href="#tiket">02</a><a href="#sop">03</a>
   <a class="hide-m" href="#audit">Audit</a><a class="hide-m" href="#bukti">Bukti</a><a class="hide-m" href="#live">Live</a>
   <a class="cta" href="#demo">▶ Demo</a>
@@ -489,10 +481,10 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
 <header class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="tag"><i></i>Prototipe universal · Agung</span>
+      <span class="tag"><i></i>Prototipe · Des 2026 · Agung</span>
       <h1><span class="w" style="--i:0">Dokumen,</span> <span class="w" style="--i:1">Tiket,</span><br>
       <span class="w" style="--i:2">SOP,</span> <span class="w grad" style="--i:3">Otomatis.</span></h1>
-      <p class="lead">3 workflow n8n + Python, untuk <span id="sectorName">tim operasi mana pun</span>.<br>Manusia tetap pegang gerbangnya.</p>
+      <p class="lead">3 workflow n8n + Python.<br>Manusia tetap pegang gerbangnya.</p>
       <span class="honest">⚠ Prototipe belajar — bukan produksi · data fiktif</span>
       <div class="hero-cta">
         <a class="btn" href="#demo">▶ Jalankan</a>
@@ -505,14 +497,6 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
         <button class="accent-dot" data-accent="blue" style="background:#4d84e8" aria-label="Aksen biru"></button>
         <button class="accent-dot" data-accent="violet" style="background:#8b5cf6" aria-label="Aksen ungu"></button>
         <span style="opacity:.75">· tekan <b>?</b> = shortcut</span>
-      </div>
-      <div class="sector-row" role="group" aria-label="Pilih sektor contoh">
-        <span>Sektor</span>
-        <button class="sector-chip sel" data-sector="umum">🌐 Umum</button>
-        <button class="sector-chip" data-sector="ecommerce">🛒 E-commerce</button>
-        <button class="sector-chip" data-sector="logistik">🚚 Logistik</button>
-        <button class="sector-chip" data-sector="layanan">🎧 Layanan</button>
-        <button class="sector-chip" data-sector="agri">🌾 Agribisnis</button>
       </div>
     </div>
     <div class="stage">
@@ -603,14 +587,14 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
   <div class="grid c3">
     <article class="card ticket tilt reveal" style="--d:0">
       <h3>TKT-2026-1187</h3>
-      <div class="meta"><span class="pill hi"><i></i>tinggi</span><span class="pill grey">komplain pembayaran</span></div>
+      <div class="meta"><span class="pill hi"><i></i>tinggi</span><span class="pill grey">komplain settlement</span></div>
       <div class="route">CS + Finance <span class="arr">→</span> SLA 1 jam</div>
       <div class="sla"><i style="--w:88%;background:linear-gradient(90deg,#e0655c,#b3261e)"></i></div>
       <div class="sla-lab"><span>deadline</span><span>1 jam kerja</span></div>
     </article>
     <article class="card ticket tilt reveal" style="--d:1">
       <h3>TKT-2026-1188</h3>
-      <div class="meta"><span class="pill mid"><i></i>sedang</span><span class="pill grey">permintaan info</span></div>
+      <div class="meta"><span class="pill mid"><i></i>sedang</span><span class="pill grey">permintaan sales</span></div>
       <div class="route">Sales <span class="arr">→</span> SLA 4 jam</div>
       <div class="sla"><i style="--w:55%;background:linear-gradient(90deg,#ffd9a0,#f2a93b)"></i></div>
       <div class="sla-lab"><span>deadline</span><span>4 jam kerja</span></div>
@@ -618,7 +602,7 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
     <article class="card ticket tilt reveal" style="--d:2">
       <h3>TKT-2026-1189</h3>
       <div class="meta"><span class="pill hi"><i></i>tinggi</span><span class="pill grey">error sistem</span></div>
-      <div class="route">IT + Operasional <span class="arr">→</span> SLA 1 jam</div>
+      <div class="route">IT + Back Office <span class="arr">→</span> SLA 1 jam</div>
       <div class="sla"><i style="--w:80%;background:linear-gradient(90deg,#e0655c,#b3261e)"></i></div>
       <div class="sla-lab"><span>deadline</span><span>sebelum 15:00</span></div>
     </article>
@@ -665,8 +649,8 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
 </section>
 
 <section id="bukti">
-  <div class="sec-head reveal"><span class="sec-num">05</span><h2>Kemampuan → bukti nyata</h2>
-  <span class="hintline">untuk peran otomasi apa pun</span></div>
+  <div class="sec-head reveal"><span class="sec-num">05</span><h2>Yang diminta → yang ada</h2>
+  <span class="hintline"><a href="https://glints.com/id/opportunities/jobs/ai-automation-engineer/d4ac2250-12ed-4f9f-a657-ed5deb7b9ba3/share/17ef6b79-fec2-4c96-b997-2e1a18950acf" target="_blank" rel="noopener">lowongan Glints ↗</a></span></div>
   <div class="bukti" id="buktiGrid"></div>
 </section>
 
@@ -724,7 +708,7 @@ html{scroll-behavior:auto}.reveal{transform:none;filter:none}
 
 
 <p class="foot">*Estimasi: token chars/4, kelas gpt-4o-mini; fallback sebenarnya $0. Waktu = estimasi sample, bukan produksi.
-Dibuat Agung · prototipe belajar, data fiktif · ganti sektor di atas untuk contoh lain.</p>
+File: <span class="mono">workspace/projects/hongyi-ops-automation/</span></p>
 </div>
 
 <div id="tourBar" role="dialog" aria-label="Mode presentasi">
@@ -1205,7 +1189,7 @@ var steps=[
  [2,0,'<span class="dim">[validasi]</span> JSON lolos · 0,95 ×3'],
  [3,-1,'<span class="wr">[manusia]</span> antrean kosong — tak ada &lt;0,8'],
  [4,0,'<span class="ok">[sheets]</span> 3 baris · approved_auto'],
- [1,1,'<span class="dim">[triase]</span> komplain/tinggi → CS+Finance · SLA 1 jam'],
+ [1,1,'<span class="dim">[triase]</span> settlement/tinggi → CS+Finance · SLA 1 jam'],
  [4,1,'<span class="ok">[triase]</span> 3/3 benar · draf jadi'],
  [1,2,'<span class="dim">[sop]</span> invoice &gt;10jt → Manager Finance + Direktur'],
  [4,-1,'<span class="ok">[selesai]</span> rule_based_fallback · ±Rp10,08 · alert: nihil']
@@ -1259,9 +1243,9 @@ var sops=[
  {label:'Dana <5jt?',q:'Pengajuan dana di bawah Rp5 juta, siapa yang setujui?',
   a:'Cukup atasan langsung. Rp5.000.000 ke atas: atasan langsung <b>dan</b> Finance Manager.',
   cite:'sop-pengajuan-dana.md',keys:['pengajuan','dana','atasan','5 juta','batas']},
- {label:'Komplain pelanggan?',q:'Komplain pelanggan, ditanggapi berapa lama?',
+ {label:'Komplain dana?',q:'Komplain dana nasabah, ditanggapi berapa lama?',
   a:'Prioritas <b>tinggi</b> — maks <b>1 jam kerja</b>. Info produk: sedang, 4 jam. Kabar progres tiap hari.',
-  cite:'sop-penanganan-komplain.md',keys:['komplain','pelanggan','pembayaran','refund','lama','sla']},
+  cite:'sop-penanganan-komplain.md',keys:['komplain','nasabah','settlement','pencairan','lama','sla']},
  {label:'Invoice >10jt?',q:'Invoice vendor di atas Rp10 juta, siapa yang setujui?',
   a:'<b>Manager Finance DAN Direktur.</b> Di bawah Rp10.000.000 cukup Manager Finance.',
   cite:'sop-approval-invoice.md',keys:['invoice','vendor','10 juta','direktur','setuju','approval']}
@@ -1600,12 +1584,12 @@ document.querySelectorAll('#pipe .node').forEach(function(n,i){
 /* triase kilat */
 (function(){
   var rounds=[
-    {q:'“Dana saya belum cair, sudah 3 hari!”',sub:'komplain pembayaran · sentimen negatif',
+    {q:'“Dana saya belum cair, sudah 3 hari!”',sub:'komplain settlement · sentimen negatif',
      opts:['CS + Finance · SLA 1 jam','Sales · SLA 4 jam','Arsip · tanpa SLA'],right:0},
-    {q:'“Minta katalog produk terbaru.”',sub:'info produk · sentimen netral',
-     opts:['IT + Operasional · SLA 1 jam','Sales · SLA 4 jam','Direktur · sekarang'],right:1},
+    {q:'“Minta brosur produk reksa dana.”',sub:'info produk · sentimen netral',
+     opts:['IT + Back Office · SLA 1 jam','Sales · SLA 4 jam','Direktur · sekarang'],right:1},
     {q:'“Portal error, tidak bisa login.”',sub:'error sistem · jam operasional',
-     opts:['Sales · SLA 4 jam','CS saja · besok','IT + Operasional · SLA 1 jam'],right:2},
+     opts:['Sales · SLA 4 jam','CS saja · besok','IT + Back Office · SLA 1 jam'],right:2},
     {q:'“Invoice Rp12 juta, tolong disetujui.”',sub:'di atas batas Rp10 juta',
      opts:['Manager Finance saja','Manager Finance + Direktur','Auto-approve'],right:1},
     {q:'“Pengajuan dana Rp3 juta untuk operasional.”',sub:'di bawah Rp5 juta',
@@ -1655,7 +1639,7 @@ document.querySelectorAll('#pipe .node').forEach(function(n,i){
 /* mode presentasi */
 (function(){
   var steps=[
-    {sel:'.hero',t:'1 · Inti otomasi',x:'Dokumen, tiket, SOP — 3 workflow untuk sektor apa pun. Coba ganti sektornya.'},
+    {sel:'.hero',t:'1 · Inti otomasi',x:'Dokumen, tiket, SOP — 3 workflow, manusia pegang gerbang.'},
     {sel:'#demoCard',t:'2 · Demo end-to-end',x:'Webhook → LLM JSON → validasi → manusia → routing.',act:function(){var b=$('#runBtn');if(!b.disabled)b.click();}},
     {sel:'#apprCard',t:'3 · Gerbang manusia',x:'Confidence <0,8 berhenti di sini. Kamu yang putuskan ✓/✕.'},
     {sel:'#sop',t:'4 · Tanya SOP',x:'Jawaban selalu + kutipan sumber. Tidak ada di SOP = ke manusia.',
@@ -1687,61 +1671,6 @@ document.querySelectorAll('#pipe .node').forEach(function(n,i){
   $('#tourPrev').addEventListener('click',function(){go(i-1);});
   $('#tourNext').addEventListener('click',function(){i>=steps.length-1?close():go(i+1);});
   window.__tour={open:open,close:close,isOpen:function(){return i>=0;}};
-})();
-
-/* pemilih sektor: contoh dokumen + tiket menyesuaikan, workflow-nya sama */
-(function(){
-  var presets={
-    umum:{name:'tim operasi mana pun',
-      docs:['Invoice vendor','Pengajuan dana','Kontrak'],
-      tickets:[['komplain pembayaran','CS + Finance','SLA 1 jam','1 jam kerja'],
-               ['permintaan info','Sales','SLA 4 jam','4 jam kerja'],
-               ['error sistem','IT + Operasional','SLA 1 jam','sebelum 15:00']]},
-    ecommerce:{name:'tim e-commerce',
-      docs:['Invoice supplier','Refund pelanggan','Kontrak gudang'],
-      tickets:[['paket belum sampai','CS + Gudang','SLA 1 jam','1 jam kerja'],
-               ['tanya stok produk','Sales','SLA 4 jam','4 jam kerja'],
-               ['checkout error','IT + Operasional','SLA 1 jam','sebelum 15:00']]},
-    logistik:{name:'tim logistik',
-      docs:['Invoice armada','Pengajuan BBM','Kontrak sewa'],
-      tickets:[['pengiriman terlambat','CS + Dispatcher','SLA 1 jam','1 jam kerja'],
-               ['minta penawaran rute','Sales','SLA 4 jam','4 jam kerja'],
-               ['GPS armada offline','IT + Operasional','SLA 1 jam','sebelum 15:00']]},
-    layanan:{name:'tim layanan',
-      docs:['Invoice klien','Pengajuan operasional','Kontrak layanan'],
-      tickets:[['komplain layanan','CS + Supervisor','SLA 1 jam','1 jam kerja'],
-               ['minta penawaran','Sales','SLA 4 jam','4 jam kerja'],
-               ['sistem antrean error','IT + Operasional','SLA 1 jam','sebelum 15:00']]},
-    agri:{name:'tim agribisnis',
-      docs:['Invoice pupuk','Pengajuan panen','Kontrak lahan'],
-      tickets:[['hasil panen belum dibayar','CS + Finance','SLA 1 jam','1 jam kerja'],
-               ['tanya harga komoditas','Sales','SLA 4 jam','4 jam kerja'],
-               ['sensor kebun offline','IT + Lapangan','SLA 1 jam','sebelum 15:00']]}
-  };
-  var docKinds=document.querySelectorAll('.doc .kind');
-  var ticketCards=document.querySelectorAll('.ticket');
-  document.querySelectorAll('.sector-chip').forEach(function(chip){
-    chip.addEventListener('click',function(){
-      var pr=presets[chip.getAttribute('data-sector')];if(!pr)return;
-      document.querySelectorAll('.sector-chip').forEach(function(x){x.classList.toggle('sel',x===chip);});
-      $('#sectorName').textContent=pr.name;
-      docKinds.forEach(function(el,i){if(pr.docs[i])el.textContent=pr.docs[i];});
-      ticketCards.forEach(function(card,i){
-        var t=pr.tickets[i];if(!t)return;
-        var cat=card.querySelector('.meta .pill.grey');if(cat)cat.textContent=t[0];
-        var route=card.querySelector('.route');
-        if(route)route.innerHTML=t[1]+' <span class="arr">\u2192</span> '+t[2];
-        var lab=card.querySelectorAll('.sla-lab span');
-        if(lab[1])lab[1].textContent=t[3];
-      });
-      document.querySelectorAll('.doc,.ticket').forEach(function(el,i){
-        el.classList.remove('swap-pop');void el.offsetWidth;
-        el.style.animationDelay=(i*0.07)+'s';el.classList.add('swap-pop');
-      });
-      if(window.__blip)window.__blip(5);
-      if(window.__pulse3d)window.__pulse3d(-1);
-    });
-  });
 })();
 
 /* shortcut keyboard + bantuan */

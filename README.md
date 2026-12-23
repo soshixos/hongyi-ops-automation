@@ -1,20 +1,21 @@
 🌐 Live demo: https://soshixos.github.io/hongyi-ops-automation/
 
-# AI Ops Automation — Prototipe Universal
+# Hongyi Ops Automation — Prototipe
 
 > **English summary:** A working prototype of three n8n automation workflows
-> for any back office (document intake, ticket triage, SOP
+> for an asset-management back office (document intake, ticket triage, SOP
 > RAG Q&A), plus a Python mirror that runs the same logic offline with no API
 > key. Built December 2026 by Yuni Agung Saputra to demonstrate n8n +
-> automation skills. It is a prototype — not employment, not production, and not real
+> automation skills for the AI Automation Engineer role at PT Hongyi Asset
+> Manajemen. It is a prototype — not employment, not production, and not real
 > company data.
 
 ## Penjelasan jujur (baca dulu)
 
-Prototipe ini dibuat **Desember 2026** sebagai bukti skill untuk peran
-AI automation secara umum.
+Prototipe ini dibuat **Desember 2026** sebagai bukti skill untuk melamar
+**AI Automation Engineer — PT Hongyi Asset Manajemen** (Glints, Bekasi).
 Prototipe ini **BUKAN**:
-- pengalaman kerja di perusahaan manapun,
+- pengalaman kerja di PT Hongyi atau perusahaan manapun,
 - sistem produksi yang sedang berjalan,
 - data operasional nyata (semua dokumen/tiket/SOP di `data/` adalah sample
   fiktif yang saya tulis untuk keperluan demo).
@@ -23,7 +24,7 @@ Yang **BENAR** dari prototipe ini:
 - 3 workflow n8n dalam format JSON yang valid dan bisa di-import.
 - Mirror Python (stdlib saja) yang benar-benar dijalankan — output di
   `outputs/` dihasilkan dari run nyata, bukan ditulis tangan.
-- Desainnya memetakan tugas-tugas umum peran AI automation ke bukti yang bisa didemo.
+- Desainnya memetakan tugas-tugas di lowongan ke bukti yang bisa didemo.
 
 ## Arsitektur
 
@@ -51,9 +52,9 @@ flowchart LR
     SHEETS --> PORTAL
 ```
 
-## Pemetaan kemampuan → bukti di prototipe
+## Pemetaan lowongan → bukti di prototipe
 
-| Kemampuan | Bukti di prototipe |
+| Persyaratan lowongan | Bukti di prototipe |
 |---|---|
 | Audit proses & desain solusi otomasi | `docs/process-audit.md` — AS-IS vs TO-BE, bottleneck, estimasi (diberi label ESTIMASI) |
 | Workflow menghubungkan CRM/ERP/Google Workspace/Slack/database/ticketing via REST API + webhook | 3 workflow n8n: webhook → LLM → Sheets + Slack (node CRM/ERP bisa ditukar dengan node HTTP Request yang sama polanya) |
@@ -107,9 +108,9 @@ membuka file HTML langsung dari disk akan gagal memuat data.)
 
 ## Skrip demo interview (3 menit)
 
-1. **(30 dtk)** "Peran AI automation butuh orang yang bisa mengaudit proses lalu
+1. **(30 dtk)** "Lowongan ini butuh orang yang bisa mengaudit proses lalu
    membangun otomasi yang tidak over-engineered. Saya membangun prototipe
-   ini — tiga workflow untuk back office — supaya saya bisa
+   ini — tiga workflow untuk back office asset management — supaya saya bisa
    menunjukkan cara saya berpikir, bukan cuma klaim di CV."
 2. **(60 dtk)** Jalankan `python3 src/main.py --demo`. Tunjukkan: invoice
    diekstrak ke Sheets, tiket komplain diklasifikasi `tinggi` + di-route ke
