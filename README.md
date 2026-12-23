@@ -1,4 +1,5 @@
-https://github.com/soshixos/hongyi-ops-automation
+🌐 Live demo: https://soshixos.github.io/hongyi-ops-automation/
+💻 Repo: https://github.com/soshixos/hongyi-ops-automation
 
 # Hongyi Ops Automation — Prototipe
 
