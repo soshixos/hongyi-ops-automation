@@ -1,0 +1,23 @@
+INVOICE
+PT Mitra Solusi Digital
+Jl. Raya Kalimalang No. 88, Bekasi
+NPWP: 02.123.456.7-432.000
+
+No. Invoice: INV-2026-1142
+Tanggal: 18 Desember 2026
+Jatuh Tempo: 01 Januari 2027
+
+Tagihan kepada:
+PT Hongyi Asset Manajemen
+Jl. Raya Jatibening No. 12, Pondok Gede, Bekasi
+
+Deskripsi:
+1. Langganan software akuntansi (Des 2026) — Rp 4.500.000
+2. Jasa maintenance server (Des 2026) — Rp 2.750.000
+3. Lisensi antivirus 25 user — Rp 1.250.000
+
+Subtotal: Rp 8.500.000
+PPN 11%: Rp 935.000
+TOTAL: Rp 9.435.000
+
+Pembayaran: Transfer BCA 1234567890 a.n. PT Mitra Solusi Digital

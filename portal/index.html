@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hongyi Ops Automation — Internal Portal (Prototype)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f4f6f8; color: #1c2733; }
+  header { background: #0f2a44; color: #fff; padding: 20px 28px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; opacity: .85; font-size: 14px; }
+  .badge { display: inline-block; background: #ffb020; color: #231a00; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: #fff; border: 1px solid #dde4ea; border-radius: 10px; padding: 16px; }
+  .card .num { font-size: 32px; font-weight: 800; color: #0f2a44; }
+  .card .lbl { font-size: 13px; color: #5a6b7a; margin-top: 2px; }
+  section { background: #fff; border: 1px solid #dde4ea; border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: #0f2a44; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e8edf1; vertical-align: top; }
+  th { color: #5a6b7a; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill.tinggi { background: #fde8e8; color: #9b1c1c; }
+  .pill.sedang { background: #fef3c7; color: #92400e; }
+  .pill.rendah { background: #e0e7ff; color: #3730a3; }
+  .pill.pending { background: #fef3c7; color: #92400e; }
+  .pill.ok { background: #dcfce7; color: #166534; }
+  .qa { margin-bottom: 14px; }
+  .qa .q { font-weight: 700; }
+  .qa .a { margin-top: 4px; }
+  .qa .c { font-size: 12px; color: #5a6b7a; margin-top: 4px; }
+  .muted { color: #5a6b7a; font-size: 13px; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 28px; font-size: 12px; color: #5a6b7a; }
+  .empty { color: #5a6b7a; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hongyi Ops Automation <span class="badge">PROTOTYPE — Des 2026</span></h1>
+  <p>Dashboard internal (demo): intake dokumen, triase tiket, dan Q&amp;A SOP — data dari <code>outputs/</code> hasil <code>python3 src/main.py --demo</code>.</p>
+</header>
+<main>
+  <div class="cards" id="summary"></div>
+
+  <section>
+    <h2>Antrian Approval (confidence &lt; 0,8 / validasi gagal)</h2>
+    <div id="approvals"></div>
+  </section>
+
+  <section>
+    <h2>Tiket yang Sudah Ditriase</h2>
+    <div id="tickets"></div>
+  </section>
+
+  <section>
+    <h2>Jawaban SOP (RAG)</h2>
+    <div id="sop"></div>
+  </section>
+
+  <section>
+    <h2>Biaya &amp; Akurasi (estimasi)</h2>
+    <div id="cost"></div>
+  </section>
+</main>
+<footer>
+  Prototipe oleh Yuni Agung Saputra, Desember 2026 — untuk mendemonstrasikan skill n8n + otomasi
+  (lihat README.md). Bukan sistem produksi dan bukan data operasional nyata PT Hongyi Asset Manajemen.
+  Biaya token adalah estimasi; mode demo tanpa API key memakai fallback rule-based yang diberi label jelas.
+</footer>
+<script>
+async function load(name) {
+  const r = await fetch('../outputs/' + name);
+  if (!r.ok) throw new Error(name + ' tidak ditemukan — jalankan dulu: python3 src/main.py --demo');
+  return r.json();
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pill(v, cls) { return '<span class="pill ' + cls + '">' + esc(v) + '</span>'; }
+
+(async () => {
+  try {
+    const [run, tickets, sop, cost, approvals] = await Promise.all([
+      load('run_log.json'), load('tickets_triaged.json'), load('sop_answers.json'),
+      load('cost_report.json'), load('approvals.json')
+    ]);
+    document.getElementById('summary').innerHTML = [
+      [run.docs_processed, 'Dokumen diproses'],
+      [run.tickets_triaged, 'Tiket ditriase'],
+      [run.sop_questions_answered, 'Pertanyaan SOP dijawab'],
+      [run.approvals_pending, 'Approval menunggu'],
+      [run.ticket_accuracy_on_labelled_sample !== null ? (run.ticket_accuracy_on_labelled_sample * 100) + '%' : '—', 'Akurasi triase (sample berlabel)'],
+      ['Rp ' + (cost.total_cost_idr_est || 0).toLocaleString('id-ID'), 'Estimasi biaya LLM (demo run)']
+    ].map(([n, l]) => '<div class="card"><div class="num">' + esc(n) + '</div><div class="lbl">' + esc(l) + '</div></div>').join('');
+
+    document.getElementById('approvals').innerHTML = approvals.length === 0
+      ? '<p class="empty">Tidak ada approval yang menunggu — semua dokumen lolos otomatis.</p>'
+      : '<table><tr><th>Jenis</th><th>File</th><th>Alasan</th><th>Confidence</th><th>Status</th></tr>' +
+        approvals.map(a => '<tr><td>' + esc(a.type) + '</td><td>' + esc(a.file) + '</td><td>' + esc(a.reason) + '</td><td>' + esc(a.confidence) + '</td><td>' + pill(a.status, 'pending') + '</td></tr>').join('') + '</table>';
+
+    document.getElementById('tickets').innerHTML = tickets.length === 0
+      ? '<p class="empty">Belum ada tiket.</p>'
+      : '<table><tr><th>Tiket</th><th>Kategori</th><th>Prioritas</th><th>Dialihkan ke</th><th>SLA</th><th>Draft Balasan</th></tr>' +
+        tickets.map(t => '<tr><td>' + esc(t.ticket_id) + '</td><td>' + esc(t.category) + '</td><td>' + pill(t.priority, t.priority) + '</td><td>' + esc(t.routed_to) + '</td><td>' + esc(t.sla_hours) + ' jam</td><td>' + esc(t.draft_reply) + '</td></tr>').join('') + '</table>';
+
+    document.getElementById('sop').innerHTML = sop.map(s =>
+      '<div class="qa"><div class="q">Q: ' + esc(s.question) + '</div><div class="a">A: ' + esc(s.answer) + '</div><div class="c">Sumber: ' + esc(s.citations.join(', ')) + ' &middot; confidence ' + esc(s.confidence) + ' &middot; mode ' + esc(s.mode) + '</div></div>').join('');
+
+    document.getElementById('cost').innerHTML =
+      '<p class="muted">Mode LLM run terakhir: <b>' + esc(run.llm_mode) + '</b> &middot; Run ID: ' + esc(run.run_id) + '</p>' +
+      '<table><tr><th>Langkah</th><th>Token in (est)</th><th>Token out (est)</th><th>Biaya (est)</th></tr>' +
+      cost.entries.map(e => '<tr><td>' + esc(e.step) + '</td><td>' + esc(e.input_tokens_est) + '</td><td>' + esc(e.output_tokens_est) + '</td><td>Rp ' + esc(e.cost_idr_est.toLocaleString('id-ID')) + '</td></tr>').join('') +
+      '<tr><td><b>Total</b></td><td></td><td></td><td><b>Rp ' + esc(cost.total_cost_idr_est.toLocaleString('id-ID')) + '</b></td></tr></table>' +
+      '<p class="muted">' + esc(cost.note) + '</p>';
+  } catch (e) {
+    document.querySelector('main').innerHTML = '<section><h2>Data belum tersedia</h2><p>' + esc(e.message) + '</p><p class="muted">Buka file ini lewat server statis dari root proyek (mis. <code>python3 -m http.server</code>) agar fetch ke <code>outputs/</code> bisa jalan.</p></section>';
+  }
+})();
+</script>
+</body>
+</html>

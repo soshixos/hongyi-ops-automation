@@ -1,0 +1,38 @@
+[
+  {
+    "run_id": "20261223T145349Z",
+    "question": "Berapa batas pengajuan dana yang cukup disetujui atasan langsung saja?",
+    "answer": "1. Pemohon mengisi formulir pengajuan dana dengan jumlah, keperluan, dan rekening tujuan. 2. Pengajuan di bawah Rp 5.000.000 cukup disetujui atasan langsung. 3. Pengajuan Rp 5.000.000 atau lebih wajib disetujui atasan langsung DAN Finance Manager.",
+    "citations": [
+      "sop-pengajuan-dana.md"
+    ],
+    "confidence": 0.8,
+    "retrieval_score": 6,
+    "mode": "rule_based_fallback",
+    "valid": true
+  },
+  {
+    "run_id": "20261223T145349Z",
+    "question": "Berapa lama maksimal komplain nasabah soal dana harus ditanggapi?",
+    "answer": "2. Komplain terkait dana (settlement, pencairan) adalah prioritas TINGGI dan harus ditanggapi maksimal 1 jam kerja. 3. Komplain terkait informasi produk adalah prioritas SEDANG, tanggapan maksimal 4 jam kerja. 4. Staff CS wajib mengabari nasabah tentang progres setiap 1 hari kerja sampai komplain selesai.",
+    "citations": [
+      "sop-penanganan-komplain.md"
+    ],
+    "confidence": 0.8,
+    "retrieval_score": 6,
+    "mode": "rule_based_fallback",
+    "valid": true
+  },
+  {
+    "run_id": "20261223T145349Z",
+    "question": "Invoice vendor di atas Rp 10 juta harus disetujui siapa?",
+    "answer": "1. Invoice vendor diterima via email dan diarsipkan di folder Finance. 3. Invoice di bawah Rp 10.000.000 disetujui Manager Finance. 4. Invoice Rp 10.000.000 atau lebih disetujui Manager Finance DAN Direktur.",
+    "citations": [
+      "sop-approval-invoice.md"
+    ],
+    "confidence": 0.8,
+    "retrieval_score": 6,
+    "mode": "rule_based_fallback",
+    "valid": true
+  }
+]

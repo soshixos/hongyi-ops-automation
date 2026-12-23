@@ -1,0 +1,41 @@
+[
+  {
+    "run_id": "20261223T145349Z",
+    "ticket_id": "TKT-2026-1187",
+    "category": "komplain_settlement",
+    "priority": "tinggi",
+    "sentiment": "negatif",
+    "sla_hours": 1,
+    "routed_to": "CS + Finance (settlement)",
+    "confidence": 0.85,
+    "mode": "rule_based_fallback",
+    "valid": true,
+    "draft_reply": "Yth. Bapak/Ibu, terima kasih atas laporan Anda (tiket TKT-2026-1187). Dana settlement Anda sedang kami telusuri ke kustodian dan akan kami kabari progresnya maksimal 1 jam kerja. Mohon maaf atas ketidaknyamanannya."
+  },
+  {
+    "run_id": "20261223T145349Z",
+    "ticket_id": "TKT-2026-1188",
+    "category": "permintaan_sales",
+    "priority": "sedang",
+    "sentiment": "netral",
+    "sla_hours": 4,
+    "routed_to": "Sales",
+    "confidence": 0.85,
+    "mode": "rule_based_fallback",
+    "valid": true,
+    "draft_reply": "Yth. Bapak/Ibu, terima kasih atas minat Anda (tiket TKT-2026-1188). Tim sales kami akan menghubungi Anda untuk menjadwalkan presentasi produk beserta fee structure dalam 1 hari kerja."
+  },
+  {
+    "run_id": "20261223T145349Z",
+    "ticket_id": "TKT-2026-1189",
+    "category": "error_sistem",
+    "priority": "tinggi",
+    "sentiment": "netral",
+    "sla_hours": 1,
+    "routed_to": "IT + Back Office",
+    "confidence": 0.85,
+    "mode": "rule_based_fallback",
+    "valid": true,
+    "draft_reply": "Tim IT telah menerima laporan error rekonsiliasi (tiket TKT-2026-1189). Investigasi sedang berjalan dan laporan ke regulator tetap menjadi prioritas sebelum pukul 15:00 WIB."
+  }
+]

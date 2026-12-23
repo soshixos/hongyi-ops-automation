@@ -1,0 +1,15 @@
+{
+  "run_id": "20261223T145349Z",
+  "llm_mode": "rule_based_fallback",
+  "workflows_run": [
+    "doc",
+    "ticket",
+    "sop"
+  ],
+  "docs_processed": 3,
+  "tickets_triaged": 3,
+  "sop_questions_answered": 3,
+  "approvals_pending": 0,
+  "ticket_accuracy_on_labelled_sample": 1.0,
+  "alerts": []
+}

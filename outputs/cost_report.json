@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "step": "doc:invoice-01-vendor.txt",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 141,
+      "output_tokens_est": 68,
+      "cost_usd_est": 6.2e-05,
+      "cost_idr_est": 0.99
+    },
+    {
+      "step": "doc:pengajuan-dana-01.md",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 122,
+      "output_tokens_est": 72,
+      "cost_usd_est": 6.2e-05,
+      "cost_idr_est": 0.98
+    },
+    {
+      "step": "doc:kontrak-01.txt",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 125,
+      "output_tokens_est": 66,
+      "cost_usd_est": 5.8e-05,
+      "cost_idr_est": 0.93
+    },
+    {
+      "step": "ticket:TKT-2026-1187",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 125,
+      "output_tokens_est": 102,
+      "cost_usd_est": 8e-05,
+      "cost_idr_est": 1.28
+    },
+    {
+      "step": "ticket:TKT-2026-1188",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 147,
+      "output_tokens_est": 94,
+      "cost_usd_est": 7.8e-05,
+      "cost_idr_est": 1.26
+    },
+    {
+      "step": "ticket:TKT-2026-1189",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 144,
+      "output_tokens_est": 90,
+      "cost_usd_est": 7.6e-05,
+      "cost_idr_est": 1.21
+    },
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 17,
+      "output_tokens_est": 114,
+      "cost_usd_est": 7.1e-05,
+      "cost_idr_est": 1.14
+    },
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 16,
+      "output_tokens_est": 129,
+      "cost_usd_est": 8e-05,
+      "cost_idr_est": 1.28
+    },
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 14,
+      "output_tokens_est": 101,
+      "cost_usd_est": 6.3e-05,
+      "cost_idr_est": 1.0
+    }
+  ],
+  "total_cost_usd_est": 0.00063,
+  "total_cost_idr_est": 10.08,
+  "note": "ESTIMATE — token counts are chars/4 approximations; rule_based_fallback mode costs $0 in reality, the figure above is what the same calls would cost via a gpt-4o-mini-class API."
+}

@@ -1,0 +1,4 @@
+run_id,file,doc_type,nomor,tanggal,total,confidence,mode,status,validation_errors
+20261223T145349Z,invoice-01-vendor.txt,invoice,INV-2026-1142,18 Desember 2026,Rp 9.435.000,0.95,rule_based_fallback,approved_auto,
+20261223T145349Z,pengajuan-dana-01.md,pengajuan_dana,PD-2026-087,19 Desember 2026,Rp 3.250.000,0.95,rule_based_fallback,approved_auto,
+20261223T145349Z,kontrak-01.txt,kontrak,KTR-2026-033,01 Januari 2027,Rp 60.000.000,0.95,rule_based_fallback,approved_auto,
